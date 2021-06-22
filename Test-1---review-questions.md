@@ -1,5 +1,7 @@
 # Q1
 **What is the run time of the following functions:**
+***
+
 **Step 1**: Let _n_ represent the data size in f1() function; let _T(n)_ represent the number of operations needed in f1() function using the following code;
 
 ```cpp
