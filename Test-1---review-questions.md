@@ -126,3 +126,79 @@ When n is odd, _T(n)_ = (n-1)/2 * 10 + T(1) = 5n - 5 + 7 = 5n + 2
 When n is even, _T(n)_ = n/2 * 10 + T(0) = 5n + 5
 
 **Step 5:** Since the dominating term in above _T(n)_ equation is 5n, The big-O notation of _T(n)_ is _O(n)_
+
+
+
+## Q5
+Given the following:
+```cpp
+class Stack{
+   ...
+public:
+   void push(int v);      
+   void pop();           
+   int top();            
+   bool isEmpty();        
+};
+```
+and
+```cpp
+class Queue{
+   ...
+ public:
+   void enqueue(int v);
+   void dequeue();
+   int front();
+   bool isEmpty();   
+
+};
+```
+Write the function
+```cpp
+void ReOrder(int newarr[], int arr[],int size);
+```
+
+This function creates newarr from the values in arr using the following rules:
+```
+size is length of arr
+The value 0 separates arr into "chunks"
+Each "chunk" can hold both positive and negative values in any order
+```
+When creating newarr, each chunk must satisfy the following rules:
+```
+All negative values go before all positive values
+All negative values are added in the same order as their original order.
+All positive values are added opposite to their original order
+The 0 that was used to separate each chunk is not added to newarr.
+```
+Example:
+```
+Suppose arr={-3,2,-1,5,1,-4,0,11,12,13,-11,-12};
+then when you create newarr, newarr should have the following:
+{-3,-1,-4,1,5,2,-11,-12,13,12,11}
+```
+```cpp
+void ReOrder(int newarr[], int arr[],int size) {
+    Stack s;
+    Queue q;
+    int j = 0;
+    for(int i = 0; i < size; i++){
+        if(arr[i] < 0) {
+            q.enqueue(arr[i]);
+        }
+        else if(arr[i] > 0) {
+            s.push(arr[i]);
+        }
+        else {
+            for(; !q.isEmpty(); j++){
+                newarr[j] = q.front();
+                q.dequeue();
+            }
+            for(; !s.isEmpty(); j++){
+                newarr[j] = s.top();
+                s.pop();
+            }
+        }
+    }
+}
+```
