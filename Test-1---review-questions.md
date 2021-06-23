@@ -202,3 +202,8 @@ void ReOrder(int newarr[], int arr[],int size) {
     }
 }
 ```
+
+## Q6
+When using a singly linked list to implement a stack, is it better for insertions to occur at the front or back of the list (or does it matter)? Why?
+
+**Answer:** Insertion at the front or back of the list depends on the implementation of the singly list. If the singly list is implemented with only one pointer to its first node, run time of insertion at the front of the list will be O(1), but insertion at the back of the list will be O(n), which means insertion at the front is more efficient than back. If the singly list is implemented with a pointer to its first node and one more end pointer to the list, run time of insertion at the front or back of the list will the same, O(1).
