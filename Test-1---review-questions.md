@@ -207,3 +207,12 @@ void ReOrder(int newarr[], int arr[],int size) {
 When using a singly linked list to implement a stack, is it better for insertions to occur at the front or back of the list (or does it matter)? Why?
 
 **Answer:** Insertion at the front or back of the list depends on the implementation of the singly list. If the singly list is implemented with only one pointer to its first node, run time of insertion at the front of the list will be O(1), but insertion at the back of the list will be O(n), which means insertion at the front is more efficient than back. If the singly list is implemented with a pointer to its first node and one more end pointer to the list, run time of insertion at the front or back of the list will the same, O(1).
+
+## Q8
+Describe what you will need to implement a queue using an array such that you have O(1) runtimes for enqueue() and dequeue() operations. Do this WITHOUT using code (ie what do you need, why do you need it, but don't just code dump)
+
+**Answer:** An array needs to store the data for Queue and two indexes to track the front and back of the queue, respectively. 
+
+The first index (front_) is used to track the front and dequeue() at the front by increasing the front_. The second index back_ is used to track the back of the queue and enqueue() at the back by increasing the back_.
+
+In order to avoid lots of unused spaces at the front and out of space, the array should be treated as if a ring, which means the next element of the last element is the first element of array and the previous element of the first element is the last element of the array.
