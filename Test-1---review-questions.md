@@ -67,3 +67,62 @@ As commented in above code, _T(n)_ should be the total number of operations need
 Because the function function1(n) has a run time of _O(n)_ and function2(n) has a run time of _O(n^2)_, the dominating terms in function1() and function2() should be a * n and b * n^2 (a and b are constants). Therefore, T(n) should be estimated as _T(n) = a * n + b * n ^2_.
 
 When _n_ becomes extremely big, the dominating term in _T(n)_ will be b * n ^2 part. Hence the big-O notation of _T(n)_ is _O(n^2)_.
+
+
+## Q4
+Write the following function recursively:
+
+
+s is a null terminated character string. This function returns true if s is a palindrome. A palindrome is a string that reads the same forwards and backwards. Thus: noon, mom, dad are all palindromes. table, texture, glass are not palindromes.
+
+the above function can be a wrapper to a function that actually does the work
+
+Try to write the function to O(n) run time where n is the length of s.
+
+```cpp
+bool isPalindrome(const char* s) {
+    std::string tmp = s;          // 1
+    return isPalindrome(tmp)      // 1 + the number of operations in function isPalindrome(s, 0, n)
+}
+
+bool isPalindrome(string s) {
+    int n = s.length();             // 1
+    if(n == 0 || n == 1) {          // 1 only if n=0; 3 only if n!=0
+        return true;                // 1 only if n=0 or 1
+    }
+    int start = 0;                  // 1
+    int end = n - 1;                // 2
+    if(s[start] == s[end]) {        // 1 only if s.length > 1
+        start++;                    // 1
+        end--;                      // 1
+        return isParlindrome(s.substr(start, end-start+1));   // 1 + number of operations in isParlindrome() <---- T(n-2)
+                                                              // in above isParlindrome(), the length of sub string is n - 2
+    }
+   return false;                   // 1 only if s[start] != s[end]
+}
+```
+
+**Step 1:** Let _n_ represent the length of string we are trying to figure out if it is parlindrome or not. And let _T(n)_ represent the number of operations needed in above fucntion.
+
+**Step 2:** Count the number of operations as commented in each line. When length of string is greater than 1, the length of string will be decreased by 2 in each recalling isParlindrome(string s).
+
+**Step 3:** Add up the number of operations together and find the expression of _T(n)_ as the following:
+```
+n         T(n)
+0         (1 + 1) + (1 + 1 + 1) = 2 + 3 = T(0)
+1         (1 + 1) + (1 + 3 + 1) = 2 + 5 = T(1)
+2         (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + (1 + 1 + 1) = (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + T(0) - 2   
+3         (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + (1 + 3 + 1) = (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + T(1) - 2
+......
+n         (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + T(n-2) - 2      
+```
+
+**Step 4:** simplify the expression and find the polynomial equation of _T(n)_
+
+_T(n)_ = (1 + 1) + (1 + 3) + (1 + 2 + 1 + 1 + 1) + T(n-2) - 2 = T(n-2) + 10
+
+When n is odd, _T(n)_ = (n-1)/2 * 10 + T(1) = 5n - 5 + 7 = 5n + 2
+
+When n is even, _T(n)_ = n/2 * 10 + T(0) = 5n + 5
+
+**Step 5:** Since the dominating term in above _T(n)_ equation is 5n, The big-O notation of _T(n)_ is _O(n)_
